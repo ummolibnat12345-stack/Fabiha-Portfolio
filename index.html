@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ummol Fabiha Binte Kalam | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="dark"] {
+      /* Olive Luxe Palette */
+      --bg: #233018;
+      --bg-alt: #2b3a1e;
+      --surface: #344625;
+      --surface-hover: #3e532c;
+      --text: #f5f2e6;
+      --text-muted: #c2cab8;
+      --accent: #e87a5d;
+      --accent-soft: #b8c9a3;
+      --border: rgba(245, 242, 230, 0.16);
+      --pill-bg: rgba(35, 48, 24, 0.95);
+      --btn-solid-bg: #e87a5d;
+      --btn-solid-text: #1c1915;
+      --hero-grad: radial-gradient(circle at 75% 35%, rgba(122, 156, 78, 0.28), rgba(35, 48, 24, 0.96) 72%);
+      --shadow: 0 18px 40px rgba(12, 18, 8, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f5ee;
+      --bg-alt: #e7ece0;
+      --surface: #ffffff;
+      --surface-hover: #f9faf6;
+      --text: #222e18;
+      --text-muted: #526147;
+      --accent: #d96548;
+      --accent-soft: #3a4f28;
+      --border: rgba(34, 46, 24, 0.16);
+      --pill-bg: rgba(255, 255, 255, 0.96);
+      --btn-solid-bg: #233018;
+      --btn-solid-text: #f5f2e6;
+      --hero-grad: radial-gradient(circle at 75% 35%, rgba(168, 198, 128, 0.35), rgba(244, 245, 238, 0.95) 72%);
+      --shadow: 0 16px 34px rgba(34, 46, 24, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 2100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      transition: width 0.1s linear;
+    }
+
+    .container {
+      width: min(1140px, 90%);
+      margin: 0 auto;
+    }
+
+    .gradient-text {
+      color: var(--accent);
+    }
+
+    /* Floating Pill Navbar */
+    .navbar-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 1000;
+      padding: 0 1rem;
+    }
+
+    .navbar {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      background-color: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.6rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.08);
+      border-color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .menu-btn {
+      display: none;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0;
+      background: var(--hero-grad);
+      background-color: var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .welcome-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .typing-line {
+      font-size: clamp(1.25rem, 2.3vw, 1.8rem);
+      font-weight: 700;
+      min-height: 2.5rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      color: var(--text);
+    }
+
+    .typing-dynamic {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .cursor-bar {
+      display: inline-block;
+      width: 3px;
+      height: 1.45rem;
+      background-color: var(--accent);
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      max-width: 575px;
+      font-size: 0.98rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-pill-white {
+      background-color: var(--btn-solid-bg);
+      color: var(--btn-solid-text);
+      text-decoration: none;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-pill-white:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-pill-outline:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Profile Ring with Floating Dots */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-stage {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-border {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      box-shadow: var(--shadow);
+    }
+
+    .ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: var(--surface);
+      display: grid;
+      place-items: center;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .fallback-initials {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatDot 4s ease-in-out infinite;
+    }
+
+    .dot-accent {
+      width: 14px;
+      height: 14px;
+      background-color: var(--accent);
+      top: 46px;
+      right: 6px;
+    }
+
+    .dot-lilac {
+      width: 12px;
+      height: 12px;
+      background-color: var(--accent-soft);
+      bottom: 36px;
+      left: 8px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatDot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Dynamic Statistics Bar */
+    .stats-section {
+      padding: 2.2rem 0;
+      background-color: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .stat-box {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: clamp(2rem, 3.6vw, 2.7rem);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      margin-top: 0.4rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.6rem 0;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .section-alt {
+      padding: 4.6rem 0;
+      background-color: var(--bg-alt);
+      color: var(--text);
+    }
+
+    .section-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 2.2rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .about-box {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--text-muted);
+    }
+
+    .about-box strong {
+      color: var(--text);
+    }
+
+    .about-cards {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .mini-card {
+      padding: 1.3rem 1.5rem;
+    }
+
+    .mini-card h4 {
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .mini-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Skill Orbit */
+    .orbit-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .orbit-stage-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 1rem 0;
+    }
+
+    .orbit-system {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1px dashed var(--border);
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit-ring-inner {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .orbit-rotator {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: spinOrbit 24s linear infinite;
+    }
+
+    .orbit-system:hover .orbit-rotator {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-155px) rotate(calc(-1 * var(--angle)));
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      animation: counterSpin 24s linear infinite;
+    }
+
+    .orbit-system:hover .orbit-node {
+      animation-play-state: paused;
+    }
+
+    @keyframes counterSpin {
+      from { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-155px) rotate(calc(-1 * var(--angle))) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-155px) rotate(calc(-1 * var(--angle))) rotate(-360deg); }
+    }
+
+    .orbit-node:hover,
+    .orbit-node.active {
+      border-color: var(--accent);
+      background-color: var(--surface-hover);
+      box-shadow: 0 0 0 4px rgba(232, 122, 93, 0.22);
+    }
+
+    .orbit-center {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.6rem;
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    .orbit-center-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .orbit-center-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .orbit-center-sub {
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .orbit-detail-card {
+      padding: 2rem;
+    }
+
+    .orbit-detail-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .orbit-detail-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .skill-pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .skill-pill:hover,
+    .skill-pill.active {
+      background-color: var(--accent);
+      color: var(--btn-solid-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: var(--btn-solid-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-symbol {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .project-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tech-tags span {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .text-btn:hover {
+      text-decoration: underline;
+    }
+
+    .github-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .github-link:hover {
+      color: var(--text);
+    }
+
+    /* Certificates & Milestones Showcase */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4rem;
+    }
+
+    .cert-card {
+      padding: 1.5rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .cert-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cert-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cert-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Smart Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+      padding: 2rem;
+    }
+
+    .contact-info-card h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-info-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .email-text {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.38rem;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-error {
+      color: #fca5a5;
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      min-height: 1.1rem;
+    }
+
+    .form-status {
+      margin-top: 0.9rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background-color: var(--bg);
+      border: 1px solid var(--accent);
+      color: var(--text);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 1.7rem 0;
+      background-color: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .back-top {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Modals (Project & Resume) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(12, 18, 8, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-dialog {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: min(700px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.3rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    .modal-dialog h2 {
+      margin: 0.5rem 0;
+      color: var(--text);
+    }
+
+    .modal-summary {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Interactive Architecture Flow inside Project Modal */
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .flow-step-btn {
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .flow-step-btn.active {
+      background-color: var(--accent);
+      color: var(--btn-solid-text);
+      border-color: var(--accent);
+    }
+
+    .flow-arrow {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .flow-note {
+      font-size: 0.88rem;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .modal-details {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-block {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+
+    .modal-block h4 {
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .modal-block p,
+    .modal-block li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .modal-block ul {
+      padding-left: 1.2rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cv-section {
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .cv-section h4 {
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      font-size: 0.98rem;
+    }
+
+    /* Fabiha's Mini Assistant (Floating FAQ Chatbot) */
+    .assistant-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1500;
+      background-color: var(--btn-solid-bg);
+      color: var(--btn-solid-text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.78rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .assistant-panel {
+      position: fixed;
+      bottom: 78px;
+      right: 22px;
+      width: min(360px, calc(100% - 32px));
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      z-index: 1500;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .assistant-panel.open {
+      display: flex;
+    }
+
+    .assistant-header {
+      padding: 0.95rem 1.15rem;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .assistant-header strong {
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .assistant-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .assistant-messages {
+      padding: 1rem;
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .chat-msg {
+      padding: 0.65rem 0.85rem;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      max-width: 88%;
+    }
+
+    .chat-bot {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      align-self: flex-start;
+    }
+
+    .chat-user {
+      background-color: var(--accent);
+      color: var(--btn-solid-text);
+      font-weight: 600;
+      align-self: flex-end;
+    }
+
+    .assistant-chips {
+      padding: 0 1rem 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .faq-chip {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .assistant-form {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.75rem 0.9rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-alt);
+    }
+
+    .assistant-input {
+      flex: 1;
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .assistant-send {
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--accent);
+      color: var(--btn-solid-text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    @media print {
+      .progress-track,
+      .navbar-wrap,
+      .assistant-fab,
+      .assistant-panel,
+      .hero,
+      .stats-section,
+      .section,
+      .section-alt,
+      .footer {
+        display: none !important;
+      }
+      .modal-backdrop.open {
+        position: static;
+        background: #fff;
+        display: block;
+        padding: 0;
+      }
+      .modal-close,
+      .modal-footer {
+        display: none !important;
+      }
+      .modal-dialog {
+        box-shadow: none;
+        border: none;
+        max-height: none;
+        width: 100%;
+        color: #000;
+        background: #fff;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .stats-grid,
+      .about-grid,
+      .orbit-layout,
+      .projects-grid,
+      .cert-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .avatar-stage {
+        width: 250px;
+        height: 250px;
+      }
+
+      .ring-border {
+        width: 225px;
+        height: 225px;
+      }
+
+      .orbit-system {
+        width: 290px;
+        height: 290px;
+      }
+
+      .orbit-node {
+        width: 48px;
+        height: 48px;
+        font-size: 1.15rem;
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-130px) rotate(calc(-1 * var(--angle)));
+      }
+
+      @keyframes counterSpin {
+        from { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-130px) rotate(calc(-1 * var(--angle))) rotate(0deg); }
+        to { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-130px) rotate(calc(-1 * var(--angle))) rotate(-360deg); }
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        left: 5%;
+        right: 5%;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        flex-direction: column;
+        padding: 1.2rem 1.5rem;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <a href="#home" class="logo">FABIHA<span>.</span></a>
+
+      <div class="nav-right">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark or Light Mode" title="Switch Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skill Orbit</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#certificates" class="nav-link">Certificates</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <button id="menuToggle" class="menu-btn" aria-label="Open Menu">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="welcome-tag">WELCOME TO MY PORTFOLIO</p>
+        <h1>
+          Hi, I'm <span class="gradient-text">Ummol Fabiha</span><br />
+          <span class="gradient-text">Binte Kalam</span>
+        </h1>
+
+        <div class="typing-line">
+          <span class="typing-prefix">I am a</span>
+          <span class="typing-dynamic" id="typedRole">Computer Engineer</span>
+          <span class="cursor-bar"></span>
+        </div>
+
+        <p class="hero-bio">
+          I build intelligent hardware-software systems that bridge real-world sensing with clean, efficient code—from non-invasive wearable glucose trend tracking with NIR spectroscopy and edge processing to electricity anomaly detection and hospital management systems.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn-pill-white">✨ Explore My Work</a>
+          <button type="button" id="openResumeBtn" class="btn-pill-outline">📄 Resume / CV</button>
+          <a href="#contact" class="btn-pill-outline">✉ Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="avatar-stage">
+          <span class="dot dot-accent"></span>
+          <span class="dot dot-lilac"></span>
+          <div class="ring-border">
+            <div class="ring-inner">
+              <img
+                src="profile.jpg.jpeg"
+                alt="Ummol Fabiha Binte Kalam"
+                class="profile-img"
+                onerror="this.style.display='none'; document.getElementById('fallbackInitials').style.display='block';"
+              />
+              <span id="fallbackInitials" class="fallback-initials" style="display:none;">UF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Statistics -->
+  <section class="stats-section" id="stats">
+    <div class="container stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" data-target="3">0</div>
+        <div class="stat-label">Core Projects Built</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" data-target="6">0</div>
+        <div class="stat-label">Technologies &amp; Tools</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" data-target="4">0</div>
+        <div class="stat-label">Certificates &amp; Milestones</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <span class="section-tag">ABOUT ME</span>
+      <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+
+      <div class="about-grid">
+        <div class="about-box card">
+          <p>
+            I am <strong>Ummol Fabiha Binte Kalam</strong>, passionate about embedded systems, signal processing, edge intelligence, and software development. I enjoy turning complex real-world problems into reliable, user-friendly systems.
+          </p>
+          <p>
+            My work covers non-invasive wearable glucose trend estimation using NIR spectroscopy and adaptive filtering, smart electricity anomaly monitoring, and structured hospital management software.
+          </p>
+        </div>
+
+        <div class="about-cards">
+          <div class="mini-card card">
+            <h4>⚡ Smart Energy &amp; Anomaly Detection</h4>
+            <p>Real-time power monitoring to identify irregular spikes and faults early.</p>
+          </div>
+          <div class="mini-card card">
+            <h4>🔬 Wearable &amp; Edge Signal Processing</h4>
+            <p>NIR spectroscopy, adaptive filtering, and on-device edge computation.</p>
+          </div>
+          <div class="mini-card card">
+            <h4>🏥 Structured Software Systems</h4>
+            <p>Clean, modular applications built with C++, HTML, and JavaScript.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Skill Orbit -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <span class="section-tag">INTERACTIVE SKILL ORBIT</span>
+      <h2 class="section-title">Tech <span class="gradient-text">Orbit</span></h2>
+      <p class="section-sub">
+        Hover over the orbit to pause or click any orbiting icon to inspect how each technology fits into my engineering work.
+      </p>
+
+      <div class="orbit-layout">
+        <div class="orbit-stage-wrap">
+          <div class="orbit-system" id="orbitSystem">
+            <div class="orbit-ring-inner"></div>
+            <div class="orbit-rotator" id="orbitRotator"></div>
+            <div class="orbit-center">
+              <span class="orbit-center-icon" id="orbitCenterIcon">💻</span>
+              <span class="orbit-center-name" id="orbitCenterName">C++</span>
+              <span class="orbit-center-sub" id="orbitCenterRole">Core Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbit-detail-card card">
+          <h3 id="orbitDetailTitle">C++ — Core Logic &amp; System Design</h3>
+          <p id="orbitDetailDesc">
+            Used for structured problem solving, algorithm logic, modular system design, and embedded/computational workflows.
+          </p>
+          <div class="skill-pills" id="orbitPills"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <span class="section-tag">SOME THINGS I'VE BUILT</span>
+      <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="energy">Energy Monitoring</button>
+        <button class="filter-btn" data-filter="biomedical">Biomedical &amp; Edge</button>
+        <button class="filter-btn" data-filter="software">Hospital System</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card card" data-category="energy" data-project="0">
+          <span class="project-symbol">⚡</span>
+          <h3>Electricity Anomaly Detection &amp; Energy Monitoring System</h3>
+          <p>
+            Tracks power consumption and electrical parameters to detect abnormal load spikes, energy wastage, and system anomalies.
+          </p>
+          <div class="tech-tags">
+            <span>Anomaly Detection</span>
+            <span>Energy Monitoring</span>
+            <span>C++</span>
+          </div>
+          <div class="project-footer">
+            <button class="text-btn open-modal-btn" data-project="0">Case Study &amp; Flow →</button>
+            <a href="https://github.com/ummolibnat12345-stack" target="_blank" rel="noopener noreferrer" class="github-link">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card card" data-category="biomedical" data-project="1">
+          <span class="project-symbol">🔬</span>
+          <h3>Non-Invasive Wearable Glucose Trend Tracker</h3>
+          <p>
+            Combines NIR spectroscopy, adaptive filtering, and edge processing for non-invasive wearable glucose trend monitoring.
+          </p>
+          <div class="tech-tags">
+            <span>NIR Spectroscopy</span>
+            <span>Adaptive Filtering</span>
+            <span>Edge Processing</span>
+          </div>
+          <div class="project-footer">
+            <button class="text-btn open-modal-btn" data-project="1">Case Study &amp; Flow →</button>
+            <a href="https://github.com/ummolibnat12345-stack" target="_blank" rel="noopener noreferrer" class="github-link">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card card" data-category="software" data-project="2">
+          <span class="project-symbol">🏥</span>
+          <h3>Hospital Management System</h3>
+          <p>
+            Streamlines patient records, doctor scheduling, appointments, and clinical administration in an organized platform.
+          </p>
+          <div class="tech-tags">
+            <span>C++</span>
+            <span>HTML</span>
+            <span>JavaScript</span>
+          </div>
+          <div class="project-footer">
+            <button class="text-btn open-modal-btn" data-project="2">Case Study &amp; Flow →</button>
+            <a href="https://github.com/ummolibnat12345-stack" target="_blank" rel="noopener noreferrer" class="github-link">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates & Milestones Showcase -->
+  <section id="certificates" class="section section-alt">
+    <div class="container">
+      <span class="section-tag">CERTIFICATES &amp; MILESTONES</span>
+      <h2 class="section-title">Learning &amp; <span class="gradient-text">Milestones</span></h2>
+      <p class="section-sub">
+        Key technical tracks, research focus areas, and project milestones represented in my dynamic counter.
+      </p>
+
+      <div class="cert-grid">
+        <div class="cert-card card">
+          <span class="cert-badge">01 · PROGRAMMING &amp; LOGIC</span>
+          <h3>Structured C++ &amp; Algorithmic Problem Solving</h3>
+          <p>Applied modular logic, data structures, and structured system design across engineering assignments and software builds.</p>
+        </div>
+
+        <div class="cert-card card">
+          <span class="cert-badge">02 · BIOMEDICAL &amp; SIGNAL PROCESSING</span>
+          <h3>NIR Spectroscopy &amp; Adaptive Filtering Track</h3>
+          <p>Explored non-invasive optical sensing concepts, noise reduction, and signal conditioning for wearable trend estimation.</p>
+        </div>
+
+        <div class="cert-card card">
+          <span class="cert-badge">03 · EDGE &amp; ENERGY SYSTEMS</span>
+          <h3>Edge Processing &amp; Anomaly Detection</h3>
+          <p>Designed monitoring workflows focused on real-time anomaly detection and local edge computation.</p>
+        </div>
+
+        <div class="cert-card card">
+          <span class="cert-badge">04 · WEB &amp; APPLICATION SYSTEMS</span>
+          <h3>Interactive Web &amp; Management Workflows</h3>
+          <p>Built structured interfaces with HTML and JavaScript to support clean record and workflow organization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Contact Form -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-card card">
+          <span class="section-tag">SMART CONTACT</span>
+          <h2>Let's Build <span class="gradient-text">Together</span></h2>
+          <p>
+            Have a research idea, engineering collaboration, or software project in mind? Send a message directly or connect via email and GitHub.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:ummolibnat112345@gmail.com" class="btn-pill-white">✉ Direct Email</a>
+            <button id="copyEmailBtn" class="btn-pill-outline" data-email="ummolibnat112345@gmail.com">
+              📋 Copy Email
+            </button>
+            <a href="https://github.com/ummolibnat12345-stack" target="_blank" rel="noopener noreferrer" class="btn-pill-outline">
+              GitHub ↗
+            </a>
+          </div>
+          <p class="email-text" id="copyFeedback">ummolibnat112345@gmail.com</p>
+        </div>
+
+        <div class="contact-form-card card">
+          <form id="smartContactForm" novalidate>
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" class="form-control" placeholder="Enter your name" />
+              <div class="form-error" id="nameError"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" class="form-control" placeholder="you@example.com" />
+              <div class="form-error" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" class="form-control" placeholder="Tell me about your project or inquiry..."></textarea>
+              <div class="form-error" id="messageError"></div>
+            </div>
+
+            <button type="submit" class="btn-pill-white">🚀 Send Message</button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Ummol Fabiha Binte Kalam. All rights reserved.</p>
+      <a href="#home" class="back-top">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Modal with Interactive Architecture Flow -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeModal" aria-label="Close Modal">&times;</button>
+      <span class="section-tag" id="modalCategory">Category</span>
+      <h2 id="modalTitle">Project Title</h2>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-details">
+        <div class="modal-block">
+          <h4>🔀 Interactive Architecture Flow (Click a Stage)</h4>
+          <div class="flow-steps" id="modalFlowSteps"></div>
+          <div class="flow-note" id="modalFlowNote"></div>
+        </div>
+
+        <div class="modal-block">
+          <h4>🎯 Problem &amp; Objective</h4>
+          <p id="modalProblem"></p>
+        </div>
+
+        <div class="modal-block">
+          <h4>⚙️ Technical Architecture</h4>
+          <p id="modalArchitecture"></p>
+        </div>
+
+        <div class="modal-block">
+          <h4>✨ Key Highlights</h4>
+          <ul id="modalHighlights"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="tech-tags" id="modalTags"></div>
+        <a href="https://github.com/ummolibnat12345-stack" target="_blank" rel="noopener noreferrer" class="btn-pill-white">
+          Open GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume / CV Preview Modal -->
+  <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeResumeModal" aria-label="Close Resume Modal">&times;</button>
+      <span class="section-tag">CURRICULUM VITAE</span>
+      <h2>Ummol Fabiha Binte Kalam</h2>
+      <p class="modal-summary">Computer Engineering · Embedded &amp; Edge Systems · Software Development · ummolibnat112345@gmail.com</p>
+
+      <div class="cv-section">
+        <h4>Profile Summary</h4>
+        <p>Engineering-focused builder working across non-invasive wearable glucose trend tracking (NIR spectroscopy, adaptive filtering, edge processing), electricity anomaly detection, and structured hospital management software.</p>
+      </div>
+
+      <div class="cv-section">
+        <h4>Technical Skills</h4>
+        <p>C++, HTML, JavaScript, Edge Processing, Adaptive Filtering, NIR Spectroscopy, Git &amp; GitHub</p>
+      </div>
+
+      <div class="cv-section">
+        <h4>Selected Projects</h4>
+        <p><strong>1. Electricity Anomaly Detection &amp; Energy Monitoring System:</strong> Monitors load behavior and flags abnormal electrical spikes.</p>
+        <p><strong>2. Non-Invasive Wearable Glucose Trend Tracker:</strong> Combines NIR spectroscopy, adaptive filtering, and edge processing.</p>
+        <p><strong>3. Hospital Management System:</strong> Organizes patient records, schedules, and hospital workflows.</p>
+      </div>
+
+      <div class="modal-footer">
+        <span class="email-text">github.com/ummolibnat12345-stack</span>
+        <button type="button" id="printCvBtn" class="btn-pill-white">🖨 Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fabiha's Mini Assistant -->
+  <button class="assistant-fab" id="assistantToggle" aria-label="Open Fabiha's Mini Assistant">
+    🤖 Fabiha's Assistant
+  </button>
+
+  <div class="assistant-panel" id="assistantPanel">
+    <div class="assistant-header">
+      <strong>🤖 Fabiha's Mini Assistant</strong>
+      <button class="assistant-close" id="assistantClose" aria-label="Close Assistant">&times;</button>
+    </div>
+    <div class="assistant-messages" id="assistantMessages">
+      <div class="chat-msg chat-bot">
+        Hi! I'm Fabiha's Mini Assistant. Ask me about her skills, projects, glucose tracker, certificates, or contact details.
+      </div>
+    </div>
+    <div class="assistant-chips">
+      <button class="faq-chip" data-q="What are Fabiha's main skills?">Skills</button>
+      <button class="faq-chip" data-q="Tell me about her projects">Projects</button>
+      <button class="faq-chip" data-q="How does the glucose tracker work?">Glucose Tracker</button>
+      <button class="faq-chip" data-q="How can I contact Fabiha?">Contact</button>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <input type="text" class="assistant-input" id="assistantInput" placeholder="Ask a question..." autocomplete="off" />
+      <button type="submit" class="assistant-send">Ask</button>
+    </form>
+  </div>
+
+  <script>
+    // Reading Progress Bar & Active Section Highlight
+    const progressFill = document.getElementById("progressFill");
+    const navLinksAll = document.querySelectorAll(".nav-link");
+    const observedSections = document.querySelectorAll("section[id]");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressFill.style.width = `${pct}%`;
+
+      let currentId = "home";
+      observedSections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        if (scrollTop >= top) currentId = sec.getAttribute("id");
+      });
+
+      navLinksAll.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    });
+
+    // Typing & Deleting Role Animation
+    const roles = [
+      "Computer Engineer",
+      "Embedded & Edge Developer",
+      "Software & Web Builder"
+    ];
+    const typedEl = document.getElementById("typedRole");
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let isDeleting = true;
+
+    function typeLoop() {
+      const currentRole = roles[roleIndex];
+      if (!isDeleting) {
+        typedEl.textContent = currentRole.slice(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === currentRole.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1600);
+          return;
+        }
+        setTimeout(typeLoop, 95);
+      } else {
+        typedEl.textContent = currentRole.slice(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(typeLoop, 350);
+          return;
+        }
+        setTimeout(typeLoop, 55);
+      }
+    }
+    setTimeout(typeLoop, 1400);
+
+    // Dark / Light Theme Toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const savedTheme = localStorage.getItem("fabiha-olive-luxe-theme") || "dark";
+    root.setAttribute("data-theme", savedTheme);
+    themeIcon.textContent = savedTheme === "dark" ? "🌙" : "☀️";
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("fabiha-olive-luxe-theme", nextTheme);
+      themeIcon.textContent = nextTheme === "dark" ? "🌙" : "☀️";
+    });
+
+    // Dynamic Statistics Animated Counter
+    const statNumbers = document.querySelectorAll(".stat-num");
+    let statsStarted = false;
+
+    function animateStats() {
+      if (statsStarted) return;
+      statsStarted = true;
+      statNumbers.forEach(el => {
+        const target = Number(el.dataset.target);
+        let current = 0;
+        const stepTime = 45;
+        const increment = Math.max(1, Math.ceil(target / 22));
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            el.textContent = `${target}+`;
+            clearInterval(timer);
+          } else {
+            el.textContent = `${current}`;
+          }
+        }, stepTime);
+      });
+    }
+
+    const statsObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateStats();
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+
+    const statsSection = document.getElementById("stats");
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // Interactive Skill Orbit
+    const orbitSkills = [
+      {
+        icon: "💻",
+        name: "C++",
+        role: "Core Systems",
+        title: "C++ — Core Logic & System Design",
+        desc: "Used for structured problem solving, algorithmic logic, modular design, and system-level software architecture."
+      },
+      {
+        icon: "🌐",
+        name: "HTML",
+        role: "Web Structure",
+        title: "HTML — Clean & Semantic Markup",
+        desc: "Builds accessible, structured layouts and responsive interfaces for web platforms and dashboards."
+      },
+      {
+        icon: "⚡",
+        name: "JavaScript",
+        role: "Interactivity",
+        title: "JavaScript — Dynamic Web & Logic",
+        desc: "Powers interactive UI controls, filtering, modals, client-side validation, and responsive user experiences."
+      },
+      {
+        icon: "📡",
+        name: "Edge AI",
+        role: "Edge Processing",
+        title: "Edge Processing — Real-Time Sensor Logic",
+        desc: "Processes signal trends locally with low latency for wearable and real-time monitoring applications."
+      },
+      {
+        icon: "🎛️",
+        name: "Filters",
+        role: "Adaptive Filtering",
+        title: "Adaptive Filtering — Signal Conditioning",
+        desc: "Helps reduce noise and motion artifacts in optical and physiological sensing pipelines."
+      },
+      {
+        icon: "🛠️",
+        name: "Git/GitHub",
+        role: "Version Control",
+        title: "Git & GitHub — Code Management",
+        desc: "Tracks code history, maintains organized repositories, and supports collaborative development."
+      }
+    ];
+
+    const orbitRotator = document.getElementById("orbitRotator");
+    const orbitPills = document.getElementById("orbitPills");
+    const centerIcon = document.getElementById("orbitCenterIcon");
+    const centerName = document.getElementById("orbitCenterName");
+    const centerRole = document.getElementById("orbitCenterRole");
+    const detailTitle = document.getElementById("orbitDetailTitle");
+    const detailDesc = document.getElementById("orbitDetailDesc");
+
+    function selectOrbitSkill(index) {
+      const skill = orbitSkills[index];
+      centerIcon.textContent = skill.icon;
+      centerName.textContent = skill.name;
+      centerRole.textContent = skill.role;
+      detailTitle.textContent = skill.title;
+      detailDesc.textContent = skill.desc;
+
+      document.querySelectorAll(".orbit-node").forEach((n, i) => n.classList.toggle("active", i === index));
+      document.querySelectorAll(".skill-pill").forEach((p, i) => p.classList.toggle("active", i === index));
+    }
+
+    orbitSkills.forEach((skill, index) => {
+      const angle = (360 / orbitSkills.length) * index;
+
+      const node = document.createElement("button");
+      node.type = "button";
+      node.className = `orbit-node ${index === 0 ? "active" : ""}`;
+      node.style.setProperty("--angle", `${angle}deg`);
+      node.title = skill.name;
+      node.textContent = skill.icon;
+      node.addEventListener("click", () => selectOrbitSkill(index));
+      orbitRotator.appendChild(node);
+
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = `skill-pill ${index === 0 ? "active" : ""}`;
+      pill.textContent = `${skill.icon} ${skill.name}`;
+      pill.addEventListener("click", () => selectOrbitSkill(index));
+      orbitPills.appendChild(pill);
+    });
+
+    // Mobile Menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinksAll.forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // Project Filter
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    // Project Modal + Interactive Architecture Flow
+    const projectData = [
+      {
+        category: "Energy Monitoring",
+        title: "Electricity Anomaly Detection & Energy Monitoring System",
+        summary: "Monitors electrical consumption and detects unusual spikes, abnormal patterns, and potential faults.",
+        flow: [
+          { label: "Power Input", note: "Samples electrical load and usage readings continuously across the monitored line." },
+          { label: "Baseline Check", note: "Compares live measurements against normal consumption baselines." },
+          { label: "Anomaly Flag", note: "Highlights sudden spikes, irregular patterns, or potential faults early." }
+        ],
+        problem: "Unmonitored load surges and electrical anomalies can cause equipment stress, power loss, and safety hazards.",
+        architecture: "Tracks real-time electrical usage metrics and applies threshold/pattern checks to flag irregular behavior.",
+        highlights: [
+          "Continuous tracking of power consumption patterns.",
+          "Early detection of abnormal load spikes and anomalies.",
+          "Clear monitoring structure for efficiency and safety."
+        ],
+        tags: ["Anomaly Detection", "Energy Monitoring", "C++"]
+      },
+      {
+        category: "Biomedical & Edge",
+        title: "Non-Invasive Wearable Glucose Trend Tracker",
+        summary: "Non-invasive wearable glucose trend tracking using NIR spectroscopy, adaptive filtering, and edge processing.",
+        flow: [
+          { label: "NIR Sensing", note: "Captures near-infrared optical response non-invasively from tissue." },
+          { label: "Adaptive Filter", note: "Suppresses noise and motion-related interference from raw readings." },
+          { label: "Edge Trend", note: "Computes localized glucose trend indicators directly on the edge pipeline." }
+        ],
+        problem: "Invasive blood testing is painful and inconvenient for ongoing trend observation.",
+        architecture: "Captures optical signals via NIR spectroscopy, reduces motion/noise artifacts with adaptive filtering, and processes trends at the edge.",
+        highlights: [
+          "Non-invasive NIR optical sensing approach.",
+          "Adaptive filtering for cleaner wearable signals.",
+          "On-device edge processing for responsive trend tracking."
+        ],
+        tags: ["NIR Spectroscopy", "Adaptive Filtering", "Edge Processing"]
+      },
+      {
+        category: "Hospital System",
+        title: "Hospital Management System",
+        summary: "Organizes patient records, appointments, doctor schedules, and hospital workflows cleanly.",
+        problem: "Fragmented manual records slow down hospital operations and patient record access.",
+        architecture: "Structured record and workflow modules for patient registration, scheduling, and management.",
+        highlights: [
+          "Organized patient and appointment management.",
+          "Structured clinical workflow coordination.",
+          "Built with C++, HTML, and JavaScript."
+        ],
+        tags: ["C++", "HTML", "JavaScript"]
+      }
+    ];
+
+    const modal = document.getElementById("projectModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const flowStepsEl = document.getElementById("modalFlowSteps");
+    const flowNoteEl = document.getElementById("modalFlowNote");
+
+    function renderFlow(steps) {
+      flowStepsEl.innerHTML = "";
+      steps.forEach((st, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `flow-step-btn ${idx === 0 ? "active" : ""}`;
+        btn.textContent = st.label;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".flow-step-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          flowNoteEl.textContent = st.note;
+        });
+        flowStepsEl.appendChild(btn);
+
+        if (idx < steps.length - 1) {
+          const arrow = document.createElement("span");
+          arrow.className = "flow-arrow";
+          arrow.textContent = "→";
+          flowStepsEl.appendChild(arrow);
+        }
+      });
+      flowNoteEl.textContent = steps[0].note;
+    }
+
+    document.querySelectorAll(".open-modal-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = projectData[Number(btn.dataset.project)];
+        if (!item) return;
+        document.getElementById("modalCategory").textContent = item.category;
+        document.getElementById("modalTitle").textContent = item.title;
+        document.getElementById("modalSummary").textContent = item.summary;
+        renderFlow(item.flow);
+        document.getElementById("modalProblem").textContent = item.problem;
+        document.getElementById("modalArchitecture").textContent = item.architecture;
+        document.getElementById("modalHighlights").innerHTML = item.highlights.map(h => `<li>${h}</li>`).join("");
+        document.getElementById("modalTags").innerHTML = item.tags.map(t => `<span>${t}</span>`).join("");
+        modal.classList.add("open");
+      });
+    });
+
+    closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Resume / CV Modal
+    const resumeModal = document.getElementById("resumeModal");
+    document.getElementById("openResumeBtn").addEventListener("click", () => resumeModal.classList.add("open"));
+    document.getElementById("closeResumeModal").addEventListener("click", () => resumeModal.classList.remove("open"));
+    resumeModal.addEventListener("click", e => {
+      if (e.target === resumeModal) resumeModal.classList.remove("open");
+    });
+    document.getElementById("printCvBtn").addEventListener("click", () => window.print());
+
+    // Smart Contact Form Validation + Mailto Delivery
+    const contactForm = document.getElementById("smartContactForm");
+    const senderName = document.getElementById("senderName");
+    const senderEmail = document.getElementById("senderEmail");
+    const senderMessage = document.getElementById("senderMessage");
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const messageError = document.getElementById("messageError");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", e => {
+      e.preventDefault();
+      nameError.textContent = "";
+      emailError.textContent = "";
+      messageError.textContent = "";
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      const nameVal = senderName.value.trim();
+      const emailVal = senderEmail.value.trim();
+      const msgVal = senderMessage.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      let valid = true;
+      if (nameVal.length < 2) {
+        nameError.textContent = "Please enter your name (at least 2 characters).";
+        valid = false;
+      }
+      if (!emailRegex.test(emailVal)) {
+        emailError.textContent = "Please enter a valid email address.";
+        valid = false;
+      }
+      if (msgVal.length < 8) {
+        messageError.textContent = "Please write a brief message (at least 8 characters).";
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${nameVal}`);
+      const body = encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\n\nMessage:\n${msgVal}`);
+      window.location.href = `mailto:ummolibnat112345@gmail.com?subject=${subject}&body=${body}`;
+
+      formStatus.className = "form-status success";
+      formStatus.textContent = "✓ Message validated & prepared for ummolibnat112345@gmail.com! Your email client has been opened.";
+      contactForm.reset();
+    });
+
+    // Fabiha's Mini Assistant (FAQ Chatbot)
+    const assistantToggle = document.getElementById("assistantToggle");
+    const assistantClose = document.getElementById("assistantClose");
+    const assistantPanel = document.getElementById("assistantPanel");
+    const assistantMessages = document.getElementById("assistantMessages");
+    const assistantForm = document.getElementById("assistantForm");
+    const assistantInput = document.getElementById("assistantInput");
+
+    assistantToggle.addEventListener("click", () => assistantPanel.classList.toggle("open"));
+    assistantClose.addEventListener("click", () => assistantPanel.classList.remove("open"));
+
+    function getAssistantReply(question) {
+      const q = question.toLowerCase();
+      if (q.includes("skill") || q.includes("c++") || q.includes("html") || q.includes("javascript") || q.includes("orbit")) {
+        return "Fabiha works with C++, HTML, and JavaScript, along with edge processing, adaptive filtering, and Git/GitHub.";
+      }
+      if (q.includes("glucose") || q.includes("nir") || q.includes("wearable") || q.includes("biomedical")) {
+        return "Her Non-Invasive Wearable Glucose Trend Tracker uses NIR spectroscopy, adaptive filtering, and edge processing for glucose trend estimation.";
+      }
+      if (q.includes("cert") || q.includes("milestone") || q.includes("cv") || q.includes("resume")) {
+        return "She highlights 4 key learning & engineering milestones in the Certificates section and offers a printable Resume / CV preview from the top.";
+      }
+      if (q.includes("energy") || q.includes("electricity") || q.includes("anomaly") || q.includes("hospital") || q.includes("project")) {
+        return "She has built 3 core projects: Electricity Anomaly Detection & Energy Monitoring System, Non-Invasive Wearable Glucose Trend Tracker, and Hospital Management System.";
+      }
+      if (q.includes("contact") || q.includes("email") || q.includes("github") || q.includes("hire")) {
+        return "You can email Fabiha at ummolibnat112345@gmail.com, use the Smart Contact Form, or check her GitHub at github.com/ummolibnat12345-stack.";
+      }
+      return "I can answer questions about Fabiha's skills, projects, certificates/milestones, resume, or contact info!";
+    }
+
+    function sendAssistantMessage(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+
+      const userBubble = document.createElement("div");
+      userBubble.className = "chat-msg chat-user";
+      userBubble.textContent = trimmed;
+      assistantMessages.appendChild(userBubble);
+
+      const botBubble = document.createElement("div");
+      botBubble.className = "chat-msg chat-bot";
+      botBubble.textContent = getAssistantReply(trimmed);
+      assistantMessages.appendChild(botBubble);
+
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    document.querySelectorAll(".faq-chip").forEach(chip => {
+      chip.addEventListener("click", () => sendAssistantMessage(chip.dataset.q));
+    });
+
+    assistantForm.addEventListener("submit", e => {
+      e.preventDefault();
+      sendAssistantMessage(assistantInput.value);
+      assistantInput.value = "";
+    });
+
+    // Copy Email & Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = copyEmailBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyFeedback.textContent = `Copied: ${email} ✓`;
+        setTimeout(() => { copyFeedback.textContent = email; }, 2500);
+      } catch {
+        copyFeedback.textContent = email;
+      }
+    });
+  </script>
+</body>
+</html>
